@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký · EXAM GUARD</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/login.css" />
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span>EXAM GUARD</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/login.html">Đăng nhập</a>
+    </nav>
+  </header>
+
+  <main class="login-page">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Đăng ký tài khoản</h1>
+        <p>Tham gia hệ thống thi trực tuyến ngay.</p>
+      </div>
+      <div id="regError" class="form-error"></div>
+      <form id="regForm">
+        <div class="form-group"><label>Họ tên</label><input type="text" id="fullName" class="form-control" required /></div>
+        <div class="form-group"><label>Tên đăng nhập</label><input type="text" id="username" class="form-control" required /></div>
+        <div class="form-group"><label>Mã học sinh</label><input type="text" id="studentCode" class="form-control" /></div>
+        <div class="form-group"><label>Mật khẩu</label><input type="password" id="password" class="form-control" required /></div>
+        <button type="submit" class="btn btn-primary login-btn">Đăng ký</button>
+      </form>
+    </div>
+  </main>
+  <script src="/js/main.js"></script>
+  <script>
+    document.getElementById('regForm').addEventListener('submit', async(e) => {
+      e.preventDefault();
+      try {
+        const data = await Api.post('/api/auth/register', {
+          fullName: document.getElementById('fullName').value,
+          username: document.getElementById('username').value,
+          studentCode: document.getElementById('studentCode').value,
+          password: document.getElementById('password').value
+        });
+        if(data.ok) window.location.href = '/login.html';
+      } catch(err) {
+        const e = document.getElementById('regError');
+        e.textContent = err.message; e.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị · EXAM GUARD</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span>EXAM GUARD</span>
+    </a>
+    <nav class="nav-links" id="userNav"></nav>
+  </header>
+
+  <main class="admin-layout">
+    <aside class="admin-sidebar">
+      <button type="button" class="admin-nav-item active" data-section="overview">📊 Tổng quan</button>
+      <button type="button" class="admin-nav-item" data-section="students">👥 Học sinh</button>
+      <button type="button" class="admin-nav-item" data-section="exams">📝 Bài thi</button>
+      <button type="button" class="admin-nav-item" data-section="monitoring">⚠️ Giám sát vi phạm</button>
+      <button type="button" class="admin-nav-item" data-section="create">➕ Tạo bài thi</button>
+    </aside>
+
+    <section class="admin-content">
+      <!-- TỔNG QUAN -->
+      <div id="section-overview" class="admin-section">
+        <div class="stats-grid" id="overviewStats"></div>
+        <div class="panel">
+          <div class="panel-title">Trạng thái lượt thi</div>
+          <div id="attemptStatusList" style="display: flex; gap: 1rem; flex-wrap: wrap;"></div>
+        </div>
+      </div>
+
+      <!-- HỌC SINH -->
+      <div id="section-students" class="admin-section" style="display: none;">
+        <div class="panel">
+          <div class="panel-title">Danh sách học sinh</div>
+          <table class="data-table">
+            <thead><tr><th>Họ tên</th><th>Tài khoản</th><th>Mã HS</th><th>Lượt thi</th><th>Vi phạm</th></tr></thead>
+            <tbody id="studentsTableBody"><tr><td colspan="5">Đang tải...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BÀI THI -->
+      <div id="section-exams" class="admin-section" style="display: none;">
+        <div class="panel">
+          <div class="panel-title">Danh sách bài thi</div>
+          <table class="data-table">
+            <thead><tr><th>Mã</th><th>Tên đề</th><th>Thời gian</th><th>Số câu</th><th>Lượt thi</th><th>Trạng thái</th></tr></thead>
+            <tbody id="examsTableBody"><tr><td colspan="6">Đang tải...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GIÁM SÁT -->
+      <div id="section-monitoring" class="admin-section" style="display: none;">
+        <div class="panel">
+          <div class="panel-title">Tình trạng bài thi & lịch sử vi phạm</div>
+          <table class="data-table">
+            <thead><tr><th>Thí sinh</th><th>Bài thi</th><th>Trạng thái</th><th>Điểm</th><th>Vi phạm</th><th>Nộp lúc</th><th></th></tr></thead>
+            <tbody id="attemptsTableBody"><tr><td colspan="7">Đang tải...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TẠO BÀI THI -->
+      <div id="section-create" class="admin-section" style="display: none;">
+        <div class="panel">
+          <div class="panel-title">Tạo bài thi mới</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Mã đề thi (duy nhất)</label>
+              <input type="text" id="examCode" class="form-control" placeholder="Ví dụ: LY12" />
+            </div>
+            <div class="form-group">
+              <label>Tên đề thi</label>
+              <input type="text" id="examTitle" class="form-control" placeholder="Ví dụ: Kiểm tra Vật lý 12" />
+            </div>
+            <div class="form-group">
+              <label>Thời gian (phút)</label>
+              <input type="number" id="examDuration" class="form-control" value="30" min="1" max="240" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Mô tả</label>
+            <textarea id="examDescription" class="form-control" rows="2"></textarea>
+          </div>
+
+          <h4 style="margin: 1.5rem 0 1rem;">Câu hỏi</h4>
+          <div id="questionEditorList"></div>
+          <button type="button" id="addQuestionBtn" class="btn btn-secondary" style="margin-top: 0.5rem;">+ Thêm câu hỏi</button>
+
+          <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+            <button type="button" id="createExamBtn" class="btn btn-primary">Tạo đề thi</button>
+          </div>
+          <div id="createExamMsg" style="margin-top: 1rem;"></div>
+        </div>
+      </div>
+
+      <!-- CHI TIẾT LƯỢT THI (modal) -->
+      <div id="attemptDetailModal" class="modal-overlay">
+        <div class="modal-card" style="max-width: 640px;">
+          <div class="modal-title">Chi tiết lượt thi</div>
+          <div id="attemptDetailBody" style="max-height: 65vh; overflow-y: auto; color: var(--text-secondary); font-size: 0.9rem;"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('attemptDetailModal')">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

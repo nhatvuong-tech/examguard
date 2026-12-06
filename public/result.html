@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kết quả bài thi · EXAM GUARD</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .result-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    .result-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; }
+    .score-banner { text-align: center; margin-bottom: 2rem; }
+    .score-value { font-size: 4rem; font-weight: 800; color: var(--accent-blue); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat-box { text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: 8px; border: 1px solid var(--border-color); }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+    .stat-number { font-size: 1.25rem; font-weight: 700; margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span>EXAM GUARD</span>
+    </a>
+    <nav class="nav-links" id="userNav"></nav>
+  </header>
+
+  <main class="result-container">
+    <div id="lockWarning" class="anti-cheat-banner active" style="display: none; margin-bottom: 2rem;">
+      <strong>⚠️ LƯU Ý:</strong> Bài thi của bạn đã bị khóa do phát hiện vi phạm quy chế.
+    </div>
+
+    <div class="result-card" id="resultContent">
+      <div class="score-banner">
+        <div id="resultExamTitle" style="font-size: 1.25rem; margin-bottom: 0.5rem;">Đang tải...</div>
+        <div id="resultStudentName" style="color: var(--text-muted);">...</div>
+        <span id="resultStatus" class="badge" style="margin-top: 1rem;">---</span>
+        <div class="score-value" id="scoreValue">0</div>
+        <div style="color: var(--text-muted);">Điểm số</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-label">Đúng</div><div class="stat-number" id="correctValue">0</div></div>
+        <div class="stat-box"><div class="stat-label">Sai</div><div class="stat-number" id="wrongValue">0</div></div>
+        <div class="stat-box"><div class="stat-label">Chưa chọn</div><div class="stat-number" id="unansweredValue">0</div></div>
+        <div class="stat-box"><div class="stat-label">Thời gian</div><div class="stat-number" id="durationValue">--</div></div>
+      </div>
+
+      <h3 style="margin-bottom: 1rem;">Lịch sử vi phạm (Số lần: <span id="violationCountEl">0</span>)</h3>
+      <ul id="violationHistory" style="list-style: none; padding: 0; color: var(--text-secondary); font-size: 0.9rem;"></ul>
+      
+      <div style="margin-top: 2rem; text-align: center;">
+        <a href="/" class="btn btn-primary">Về trang chủ</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/result.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+[
+  {
+    "code": "TOAN12",
+    "title": "Kiểm tra Giữa kỳ I · Toán 12",
+    "description": "Đề kiểm tra trắc nghiệm về ứng dụng đạo hàm, mũ và lôgarit.",
+    "durationMinutes": 30,
+    "questions": [
+      {
+        "prompt": "Hàm số y = x³ − 3x + 2 có bao nhiêu điểm cực trị?",
+        "options": ["1 điểm", "2 điểm", "3 điểm", "Không có điểm cực trị"],
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Giá trị lớn nhất của hàm số y = −x² + 4x trên tập số thực là:",
+        "options": ["2", "4", "6", "8"],
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Thể tích của khối lập phương có cạnh bằng a là:",
+        "options": ["a²", "2a³", "a³", "3a²"],
+        "correctIndex": 2
+      },
+      {
+        "prompt": "Giá trị của log₂ 16 bằng:",
+        "options": ["2", "3", "4", "8"],
+        "correctIndex": 2
+      },
+      {
+        "prompt": "Đạo hàm của hàm số f(x) = sin x là:",
+        "options": ["cos x", "−cos x", "sin x", "−sin x"],
+        "correctIndex": 0
+      }
+    ]
+  },
+  {
+    "code": "TIN11",
+    "title": "Kiểm tra Tin học 11 · Python cơ bản",
+    "description": "Đề kiểm tra kiến thức cơ bản về kiểu dữ liệu, biểu thức và cấu trúc điều khiển trong Python.",
+    "durationMinutes": 20,
+    "questions": [
+      {
+        "prompt": "Trong Python, kết quả của biểu thức 7 // 2 là:",
+        "options": ["3.5", "3", "4", "1"],
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Kiểu dữ liệu nào sau đây dùng để lưu một dãy các phần tử trong Python?",
+        "options": ["int", "float", "list", "bool"],
+        "correctIndex": 2
+      },
+      {
+        "prompt": "Hàm len(\"EXAM\") trả về giá trị nào?",
+        "options": ["3", "4", "5", "Lỗi cú pháp"],
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Cấu trúc lặp nào phù hợp khi đã biết trước số lần lặp?",
+        "options": ["while", "for", "if", "def"],
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Kết quả của lệnh print(2 ** 3) là:",
+        "options": ["6", "8", "9", "23"],
+        "correctIndex": 1
+      }
+    ]
+  }
+]

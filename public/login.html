@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập · EXAM GUARD</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/login.css" />
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span>EXAM GUARD</span>
+    </a>
+    <nav class="nav-links" id="userNav">
+      <a href="/">Trang chủ</a>
+    </nav>
+  </header>
+
+  <main class="login-page">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Xác thực bài thi</h1>
+        <p>Đăng nhập bằng tài khoản được cấp và mã bài thi.</p>
+      </div>
+
+      <div id="loginError" class="form-error"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Tên đăng nhập / Tài khoản</label>
+          <input type="text" id="username" class="form-control" placeholder="Ví dụ: an.nguyen" required autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mật khẩu</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+
+        <div class="form-group">
+          <label for="examCode">Mã bài thi</label>
+          <input type="text" id="examCode" class="form-control" placeholder="Ví dụ: TOAN12" required style="text-transform: uppercase;" />
+        </div>
+
+        <button type="submit" class="btn btn-primary login-btn">Đăng nhập</button>
+      </form>
+
+      <div class="demo-credentials">
+        <strong>Tài khoản mẫu:</strong>
+        <ul>
+          <li>Thí sinh: <code>an.nguyen</code> / <code>Student@123</code> (Đề: <code>TOAN12</code> hoặc <code>TIN11</code>)</li>
+          <li>Giáo viên (Quản trị): <code>admin</code> / <code>Admin@123</code></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

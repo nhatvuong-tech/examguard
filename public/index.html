@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang chủ · EXAM GUARD</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .hero {
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #f8fafc, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-focus);
+    }
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: rgba(59, 130, 246, 0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .feature-card p { color: var(--text-secondary); font-size: 0.9rem; }
+    .section-title { text-align: center; margin: 2rem 0 0.5rem; font-size: 1.5rem; }
+    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 1.5rem; }
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2.5rem 1rem 2rem; }
+      .features { grid-template-columns: 1fr; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span>EXAM GUARD</span>
+    </a>
+    <nav class="nav-links" id="userNav">
+      <a href="/" class="active">Trang chủ</a>
+      <a href="/login.html" class="btn btn-primary">Đăng nhập</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <h1>Nền tảng thi trực tuyến<br />chống gian lận</h1>
+    <p>
+      Giám sát thí sinh bằng Visibility API, tự động khóa bài khi phát hiện chuyển tab,
+      lưu lại toàn bộ lịch sử vi phạm ngay lập tức.
+    </p>
+    <div class="hero-actions">
+      <a href="/login.html" class="btn btn-primary">Bắt đầu thi</a>
+      <a href="/admin.html" class="btn btn-secondary">Khu vực giáo viên</a>
+    </div>
+  </main>
+
+  <h2 class="section-title">Hệ thống chống gian lận</h2>
+  <p class="section-sub">Bốn lớp giám sát hoạt động liên tục trong suốt buổi thi</p>
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">👁️</div>
+      <h3>Phát hiện chuyển tab</h3>
+      <p>Visibility API ghi nhận chính xác thời điểm thí sinh rời khỏi trang thi.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Khóa bài tự động</h3>
+      <p>Chỉ một lần vi phạm: bài thi bị khóa và nộp tự động ngay lập tức.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⏱️</div>
+      <h3>Chronologie vi phạm</h3>
+      <p>Mỗi vi phạm được ghi dấu thời gian chính xác tới từng giây.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Báo cáo minh bạch</h3>
+      <p>Giáo viên theo dõi trạng thái, điểm số và lịch sử vi phạm theo từng thí sinh.</p>
+    </div>
+  </section>
+
+  <div style="max-width: 1100px; margin: 0 auto; padding: 1rem 2rem 3rem;">
+    <h2 class="section-title">Bài thi đang mở</h2>
+    <p class="section-sub">Chọn một đề thi để bắt đầu</p>
+    <div style="display: grid; gap: 1rem;" id="publicExamsList"></div>
+  </div>
+
+  <footer>EXAM GUARD © 2026 — Hệ thống thi trực tuyến an toàn</footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Làm bài thi · EXAM GUARD</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/exam.css" />
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span>EXAM GUARD</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <span id="antiCheatIndicator" class="badge badge-in_progress">🔒 Đang giám sát</span>
+      <button type="button" id="submitBtn" class="btn btn-primary" style="padding: 0.4rem 1rem;">Nộp bài</button>
+    </div>
+  </header>
+
+  <main class="exam-layout">
+    <aside class="exam-sidebar">
+      <div class="exam-meta-box">
+        <div class="exam-meta-title">Bài thi</div>
+        <div id="examTitle" class="exam-meta-value">Đang tải...</div>
+        <div id="examDesc" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;"></div>
+      </div>
+
+      <div class="timer-box">
+        <div class="timer-label">Thời gian còn lại</div>
+        <div id="timerClock" class="timer-clock">--:--</div>
+      </div>
+
+      <div>
+        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+          Danh sách câu hỏi
+        </div>
+        <div id="questionNavGrid" class="question-nav-grid"></div>
+      </div>
+    </aside>
+
+    <section class="exam-content">
+      <div id="antiCheatBanner" class="anti-cheat-banner">
+        <div>
+          <strong>CẢNH BÁO VI PHẠM!</strong><br />
+          Phát hiện rời khỏi trang làm bài. Bài thi đã bị <strong>KHÓA & NỘP TỰ ĐỘNG</strong>.
+        </div>
+        <span class="badge badge-violated">Vi phạm: <span id="violationCountText">1</span> lần</span>
+      </div>
+
+      <div class="exam-header-bar">
+        <span id="totalQuestionsBadge" class="badge badge-in_progress">5 câu hỏi</span>
+        <div class="progress-container">
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; text-align: right;" id="progressText">
+            Đã hoàn thành 0/0 câu
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="questionContainer" class="question-card">
+        <div style="text-align: center; color: var(--text-muted); padding: 3rem;">Đang tải câu hỏi...</div>
+      </div>
+
+      <div class="exam-actions">
+        <button type="button" id="prevBtn" class="btn btn-secondary">← Câu trước</button>
+        <button type="button" id="nextBtn" class="btn btn-secondary">Câu tiếp theo →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Xác nhận nộp bài -->
+  <div id="submitModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-title">Xác nhận nộp bài</div>
+      <div id="submitModalBody" class="modal-body">Bạn có chắc chắn muốn nộp bài thi ngay bây giờ?</div>
+      <div class="modal-footer">
+        <button type="button" id="cancelSubmitBtn" class="btn btn-secondary">Làm tiếp</button>
+        <button type="button" id="confirmSubmitBtn" class="btn btn-primary">Xác nhận nộp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Vi phạm quy chế -->
+  <div id="violationModal" class="modal-overlay">
+    <div class="modal-card" style="border-color: rgba(239,68,68,0.5);">
+      <div class="modal-title" style="color: var(--danger-color);">🚨 PHÁT HIỆN VI PHẠM QUY CHẾ</div>
+      <div class="modal-body">
+        Hệ thống phát hiện bạn đã <strong>rời khỏi trang làm bài thi</strong> (chuyển tab hoặc ẩn trình duyệt).<br /><br />
+        Theo quy định, bài thi của bạn đã bị <strong>KHIẾN KHÓA VÀ NỘP TỰ ĐỘNG</strong> ngay thời điểm vi phạm. Không thể tiếp tục làm bài.
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="viewResultBtn" class="btn btn-danger">Xem kết quả bài thi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/anti-cheat.js"></script>
+  <script src="/js/exam.js"></script>
+</body>
+</html>
